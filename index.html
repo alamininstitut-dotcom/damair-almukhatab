@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ضَمائِرُ المُخاطَب — مَعْهَدُ الأَمين</title>
+<link rel="icon" href="https://res.cloudinary.com/difo1j3ol/image/upload/v1778521078/%D8%A7%D9%84%D9%84%D9%88%D8%BA%D9%88_anabeh.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FFFDF8; --sand:#F6EFE0; --gold:#C8970A; --gold-dk:#A77C08;
+  --teal:#4DB8B3; --teal-dk:#3A9A95; --ink:#2B2118; --ink-soft:#7A6B55;
+  --line:#E9DCC0; --masc:#3D7EBF; --fem:#C9558E;
+  --ok:#2E9E6B; --err:#C9524E;
+  --shadow:0 6px 18px rgba(43,33,24,.09);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:var(--cream); color:var(--ink);
+  font-family:'Tajawal',sans-serif; line-height:1.6;
+  padding-bottom:70px; -webkit-text-size-adjust:100%;
+}
+button{font-family:'Tajawal',sans-serif}
+
+/* ══ نِظامُ اللُّغَة ══
+   الإخْفاءُ وَحْدَهُ مَفْروضٌ بِـ important، وَالإظْهارُ مَتْروكٌ
+   لِتَنْسيقِ العُنْصُرِ الطَّبيعيّ — فَلا تَتَصارَعُ القَواعِد */
+body.lang-ar .de,
+body.lang-ar .de-note{display:none !important}
+body.lang-de .ar-txt{display:none !important}
+
+/* ── الاتِّجاه ── الصَّفْحَةُ تَتْبَعُ لُغَةَ الواجِهَة،
+   وَالنُّصوصُ العَرَبِيَّةُ تَبْقى مِنَ اليَمينِ إلى اليَسارِ دائِماً */
+.def,.sent,.signs,.pro .w,.unknown,.ws-items,.ws-ans ol,.emoji-big{direction:rtl}
+.opt{unicode-bidi:isolate}
+body.lang-de b,body.lang-de i,body.lang-de .de b{unicode-bidi:isolate}
+
+/* ══ الشَّريطُ العُلْوي ══ */
+.topwrap{position:sticky; top:0; z-index:40}
+.top{
+  background:rgba(255,253,248,.95); backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+  display:flex; align-items:center; gap:10px; padding:8px 14px;
+}
+.top img{height:36px}
+.top .sp{flex:1}
+.pill{
+  background:var(--sand); border:1.5px solid var(--line); border-radius:999px;
+  padding:4px 13px; font-size:.9rem; font-weight:800; white-space:nowrap;
+}
+.langbtn{
+  font-size:.85rem; font-weight:800; background:#fff;
+  border:2px solid var(--line); border-radius:999px;
+  padding:5px 13px; cursor:pointer; color:var(--ink); transition:.2s;
+}
+.langbtn:hover{border-color:var(--teal)}
+.nav{
+  display:flex; gap:6px; overflow-x:auto; padding:8px 14px;
+  background:rgba(255,253,248,.95); border-bottom:1px solid var(--line);
+  scrollbar-width:none;
+}
+.nav::-webkit-scrollbar{display:none}
+.navbtn{
+  font-size:.86rem; font-weight:700; white-space:nowrap;
+  background:#fff; color:var(--ink-soft);
+  border:1.5px solid var(--line); border-radius:999px;
+  padding:5px 12px; cursor:pointer; transition:.18s;
+}
+.navbtn:hover{background:var(--sand); color:var(--ink)}
+.navbtn.active{background:var(--gold); color:#fff; border-color:var(--gold)}
+
+/* ══ الغِلاف ══ */
+.wrap{max-width:700px; margin:0 auto; padding:0 15px}
+.screen{display:none; padding-top:20px}
+.screen.on{display:block}
+
+.logo-wrap{text-align:center; margin-top:14px}
+.logo-wrap img{height:92px}
+.title{
+  font-family:'Amiri',serif; font-size:clamp(2rem,8vw,2.9rem);
+  text-align:center; line-height:1.25; margin-top:8px;
+}
+body.lang-de .title.de{font-family:'Tajawal',sans-serif; font-weight:800; font-size:clamp(1.6rem,6vw,2.1rem)}
+.subtitle{text-align:center; color:var(--ink-soft); font-size:1rem; margin-top:4px}
+.title-rule{height:4px; border-radius:4px; margin:16px auto 20px; max-width:170px;
+  background:linear-gradient(90deg,var(--teal),var(--gold))}
+
+/* ══ بِطاقاتُ القائِمَة ══ */
+.lesson-list{display:flex; flex-direction:column; gap:11px}
+.lesson-card{
+  display:flex; align-items:center; gap:14px; text-align:right; width:100%;
+  background:#fff; border:2px solid var(--line); border-radius:18px;
+  padding:14px 16px; cursor:pointer; transition:.2s; text-decoration:none; color:inherit;
+}
+.lesson-card:hover{transform:translateY(-3px); border-color:var(--teal); box-shadow:var(--shadow)}
+.lesson-card .ic{font-size:1.8rem; flex-shrink:0}
+.lesson-card .tx{flex:1}
+.lesson-card .tx b{display:block; font-size:1.05rem; font-weight:800}
+.lesson-card .tx small{display:block; color:var(--ink-soft); font-size:.85rem}
+.lesson-card .tx em{display:block; color:var(--teal); font-size:.8rem; font-style:normal; font-weight:600}
+.lesson-card .dn{font-size:1.2rem; flex-shrink:0}
+
+/* ══ القَواعِد ══ */
+.rule{
+  background:#fff; border:2px solid var(--line); border-radius:20px;
+  padding:18px 17px; margin-bottom:15px;
+}
+.rule h3{font-size:1.1rem; font-weight:800; margin-bottom:9px; color:var(--gold-dk)}
+.rule p{margin-bottom:7px}
+.def{background:var(--sand); border-radius:12px; padding:10px 13px; font-size:1.05rem; font-weight:700}
+.de-note{
+  background:#F2FAFA; border:1.5px solid #CDEBE9; border-radius:12px;
+  padding:10px 13px; font-size:.92rem; color:#2E6E6B; margin-top:9px;
+  direction:ltr; text-align:left;
+}
+
+/* الضَّمائِرُ الثَّلاثَة */
+.pros{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px}
+.pro{
+  flex:1 1 150px; text-align:center; border-radius:16px; padding:14px 10px;
+  border:2.5px solid; cursor:pointer; background:#fff; transition:.2s;
+}
+.pro:hover{transform:translateY(-2px)}
+.pro .w{font-family:'Amiri',serif; font-size:2.5rem; line-height:1.2; display:block}
+.pro .who{display:block; font-size:1.5rem; margin-top:2px}
+.pro .lb{display:block; font-size:.85rem; font-weight:700; color:var(--ink-soft); margin-top:4px}
+.pro.m{border-color:var(--masc)} .pro.m .w{color:var(--masc)}
+.pro.f{border-color:var(--fem)}  .pro.f .w{color:var(--fem)}
+.pro.d{border-color:var(--teal)} .pro.d .w{color:var(--teal-dk)}
+
+/* جَدْوَلُ العَلامات */
+.signs{width:100%; border-collapse:separate; border-spacing:0 8px; margin-top:10px}
+.signs td{background:#fff; padding:11px 10px; text-align:center; vertical-align:middle;
+  border-top:2px solid var(--line); border-bottom:2px solid var(--line)}
+.signs tr td:first-child{border-right:2px solid var(--line); border-radius:0 14px 14px 0}
+.signs tr td:last-child{border-left:2px solid var(--line); border-radius:14px 0 0 14px}
+.signs .pr{font-family:'Amiri',serif; font-size:1.7rem; font-weight:700; white-space:nowrap}
+.signs .sg{font-family:'Amiri',serif; font-size:1.9rem; font-weight:700; color:var(--gold)}
+.signs .ex{font-family:'Amiri',serif; font-size:1.35rem}
+.signs .hd td{background:var(--sand); font-size:.82rem; font-weight:800;
+  color:var(--ink-soft); padding:6px; border-color:var(--sand)}
+.m-c{color:var(--masc)} .f-c{color:var(--fem)} .d-c{color:var(--teal-dk)}
+.opt.m-c{color:var(--masc)} .opt.f-c{color:var(--fem)} .opt.d-c{color:var(--teal-dk)}
+.opt.ok,.opt.no{color:inherit}
+
+.detect{
+  background:linear-gradient(135deg,#FFF9EC,#FDF3E0);
+  border:2px solid var(--gold); border-radius:18px; padding:16px; margin-top:12px;
+}
+.detect b{color:var(--gold-dk)}
+.steps{display:flex; flex-direction:column; gap:8px; margin-top:10px}
+.step-i{display:flex; gap:10px; align-items:flex-start; background:#fff;
+  border-radius:12px; padding:9px 12px; border:1.5px solid var(--line)}
+.step-i .n{width:24px; height:24px; flex-shrink:0; border-radius:50%;
+  background:var(--gold); color:#fff; font-weight:800; font-size:.85rem;
+  display:flex; align-items:center; justify-content:center}
+
+/* ══ التَّمارين ══ */
+.exhead{display:flex; align-items:center; gap:10px; margin-bottom:6px}
+.exhead h2{font-size:1.28rem; font-weight:800; flex:1}
+.counter{font-size:.88rem; font-weight:800; color:var(--ink-soft); white-space:nowrap}
+.task{
+  background:var(--sand); border:1.5px solid var(--line); border-radius:14px;
+  padding:10px 14px; font-size:.95rem; margin-bottom:16px;
+}
+.task .de{color:var(--ink-soft)}
+
+.qbox{
+  background:#fff; border:2px solid var(--line); border-radius:22px;
+  padding:24px 18px; text-align:center; box-shadow:var(--shadow); margin-bottom:16px;
+}
+.sent{
+  font-family:'Amiri',serif; font-size:clamp(1.9rem,8vw,2.7rem);
+  line-height:1.9; unicode-bidi:isolate;
+}
+.blank{
+  display:inline-block; min-width:2.4em; height:.62em;
+  border-bottom:4px dotted var(--gold); margin:0 .14em;
+}
+.emoji-big{font-size:3.6rem; line-height:1.2; letter-spacing:4px}
+.unknown{font-family:'Amiri',serif; font-size:1em; font-weight:700; color:var(--ink)}
+.hintword{
+  display:none; margin-top:10px; font-size:.95rem; color:var(--teal-dk); font-weight:700;
+}
+.hintword.show{display:block}
+
+.opts{display:flex; flex-wrap:wrap; gap:10px; justify-content:center}
+.opt{
+  flex:1 1 140px; max-width:230px;
+  font-family:'Amiri',serif; font-size:1.65rem; font-weight:700;
+  background:#fff; color:var(--ink);
+  border:2.5px solid var(--line); border-radius:16px;
+  padding:13px 10px; cursor:pointer; transition:.18s;
+}
+.opt:hover:not(.done){border-color:var(--teal); transform:translateY(-2px)}
+.opt.ok{background:#E8F7F0!important; border-color:var(--ok)!important; color:var(--ok)!important}
+.opt.no{background:#FDEFEE!important; border-color:var(--err)!important; color:var(--err)!important}
+.opt.done{cursor:default}
+.opt small{display:block; font-family:'Tajawal',sans-serif; font-size:.72rem;
+  font-weight:600; color:var(--ink-soft); margin-top:2px}
+.opt.sm{font-size:1.25rem}
+
+.fb{
+  min-height:48px; text-align:center; font-weight:800; font-size:1.05rem;
+  margin-top:14px; display:flex; align-items:center; justify-content:center;
+}
+.fb.good{color:var(--ok)} .fb.bad{color:var(--err)}
+
+.exbar{display:flex; gap:10px; margin-top:14px}
+.btn{
+  flex:1; font-size:1rem; font-weight:800; border-radius:14px;
+  padding:13px; cursor:pointer; border:2px solid var(--line);
+  background:#fff; color:var(--ink); transition:.18s;
+}
+.btn:hover{border-color:var(--teal)}
+.btn.main{background:var(--gold); color:#fff; border-color:var(--gold); box-shadow:0 4px 0 var(--gold-dk)}
+.btn.main:active{transform:translateY(3px); box-shadow:0 1px 0 var(--gold-dk)}
+.btn[disabled]{opacity:.45; cursor:default}
+
+.sound{
+  width:112px; height:112px; border-radius:50%; margin:6px auto 4px;
+  background:var(--gold); color:#fff; border:7px solid #fff;
+  box-shadow:0 0 0 3px var(--gold-lt,#F0D68C), var(--shadow);
+  font-size:2.6rem; cursor:pointer; display:flex; align-items:center; justify-content:center;
+  transition:.15s;
+}
+.sound:hover{transform:scale(1.05)}
+.sound.playing{background:var(--teal); border-color:#fff}
+.sbtn{
+  background:var(--sand); border:2px solid var(--line); border-radius:999px;
+  width:42px; height:42px; font-size:1.15rem; cursor:pointer; transition:.18s;
+}
+.sbtn:hover{border-color:var(--teal); background:#fff}
+
+/* النَّتيجَة */
+.result{text-align:center; padding:28px 10px}
+.result .big{font-size:3.4rem}
+.result h2{font-family:'Amiri',serif; font-size:2rem; margin:8px 0}
+body.lang-de .result h2.de{font-family:'Tajawal',sans-serif; font-weight:800; font-size:1.7rem}
+.result p{color:var(--ink-soft)}
+.score{font-size:1.5rem; font-weight:800; color:var(--gold); margin:10px 0}
+
+/* ══ وَرَقَةُ العَمَل ══ */
+.ws{background:#fff; border:2px solid var(--line); border-radius:18px; padding:20px}
+.ws-head{display:flex; align-items:center; gap:12px; border-bottom:2.5px solid var(--gold);
+  padding-bottom:10px; margin-bottom:14px}
+.ws-head img{height:46px}
+.ws-head .t{flex:1}
+.ws-head .t b{display:block; font-size:1.15rem}
+.ws-head .t small{color:var(--ink-soft)}
+.ws h4{font-size:1rem; font-weight:800; margin:16px 0 8px; color:var(--gold-dk)}
+.ws-note{font-size:.85rem; color:var(--ink-soft); margin-bottom:8px}
+.ws-items{display:flex; flex-direction:column; gap:9px}
+.ws-it{display:flex; align-items:center; gap:10px; font-family:'Amiri',serif; font-size:1.3rem}
+.ws-it .num{font-family:'Tajawal',sans-serif; font-size:.82rem; font-weight:800;
+  width:22px; height:22px; border-radius:50%; background:var(--sand);
+  display:flex; align-items:center; justify-content:center; flex-shrink:0; color:var(--ink-soft)}
+.ws-it .ln{display:inline-block; min-width:4.5em; border-bottom:2px dotted #B9A97F}
+.ws-cut{display:flex; align-items:center; gap:8px; margin:20px 0 6px; color:#9A8A6A}
+.ws-cut i{flex:1; border-top:2px dashed #C9B88E; display:block}
+.ws-ans{background:var(--sand); border-radius:12px; padding:12px 14px}
+.ws-ans b{font-size:.9rem; display:block; margin-bottom:6px}
+.ws-ans ol{margin:0; padding-inline-start:20px; font-family:'Amiri',serif; font-size:1.1rem; columns:2}
+.printbtn{margin-top:14px}
+
+/* ══ الزّينَةُ وَالاحْتِفال ══ */
+#confetti{position:fixed; inset:0; pointer-events:none; z-index:99; overflow:hidden}
+.conf{position:absolute; top:-10%; font-size:1.7rem; animation:fall linear forwards}
+.conf img{width:46px; height:46px; object-fit:contain}
+@keyframes fall{to{transform:translateY(118vh) rotate(540deg); opacity:.1}}
+.pop{animation:pop .45s ease}
+@keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.14)}100%{transform:scale(1)}}
+.winlogo{display:none; height:86px; margin:4px auto 2px; animation:pop .6s ease}
+.winlogo.show{display:block}
+
+@media print{
+  .topwrap,.nav,.printbtn,.exbar,.task{display:none!important}
+  body{padding:0; background:#fff}
+  .screen{display:none!important}
+  .screen#sheet{display:block!important}
+  .ws{border:none; padding:0}
+  .ws-ans{background:#F4F4F4}
+  #confetti{display:none!important}
+}
+</style>
+</head>
+<body class="lang-ar">
+
+<div class="topwrap">
+  <div class="top">
+    <img src="https://res.cloudinary.com/difo1j3ol/image/upload/v1778521078/%D8%A7%D9%84%D9%84%D9%88%D8%BA%D9%88_anabeh.png" alt="معهد الأمين">
+    <span class="sp"></span>
+    <span class="pill" id="starpill">⭐ 0</span>
+    <button class="langbtn" id="langbtn" onclick="toggleLang()">DE Deutsch</button>
+  </div>
+  <div class="nav">
+    <button class="navbtn active" id="nav-home"  onclick="go('home')">🏠</button>
+    <button class="navbtn" id="nav-rules" onclick="go('rules')">📖 <span class="ar-txt">القَواعِد</span><span class="de">Regeln</span></button>
+    <button class="navbtn" id="nav-ex1" onclick="startEx(1)">1</button>
+    <button class="navbtn" id="nav-ex2" onclick="startEx(2)">2</button>
+    <button class="navbtn" id="nav-ex3" onclick="startEx(3)">3</button>
+    <button class="navbtn" id="nav-ex4" onclick="startEx(4)">4</button>
+    <button class="navbtn" id="nav-ex5" onclick="startEx(5)">5</button>
+    <button class="navbtn" id="nav-ex6" onclick="startEx(6)">6</button>
+    <button class="navbtn" id="nav-sheet" onclick="go('sheet')">🖨️ <span class="ar-txt">وَرَقَة</span><span class="de">Blatt</span></button>
+  </div>
+</div>
+
+<div id="confetti"></div>
+
+<div class="wrap">
+
+<!-- ═══════════ الرَّئيسِيَّة ═══════════ -->
+<section class="screen on" id="home">
+  <div class="logo-wrap">
+    <img src="https://res.cloudinary.com/difo1j3ol/image/upload/v1778521078/%D8%A7%D9%84%D9%84%D9%88%D8%BA%D9%88_anabeh.png" alt="">
+  </div>
+  <h1 class="title ar-txt">ضَمائِرُ المُخاطَب</h1>
+  <h1 class="title de">Die Anrede&shy;pronomen</h1>
+  <p class="subtitle ar-txt">أَنتَ &nbsp;·&nbsp; أَنتِ &nbsp;·&nbsp; أَنتما — وما بَعْدَها مِنَ الأَسْماء</p>
+  <p class="subtitle de" style="direction:ltr">anta · anti · antumā — und das Nomen danach</p>
+  <div class="title-rule"></div>
+
+  <div class="lesson-list">
+    <button class="lesson-card" onclick="go('rules')">
+      <span class="ic">📖</span>
+      <span class="tx"><b class="ar-txt">القَواعِد</b><b class="de">Die Regeln</b>
+        <small class="ar-txt">خَمْسَةُ أَقْسامٍ قَصيرَة — وفيها جَدْوَلُ العَلامات</small>
+        <small class="de">Fünf kurze Teile — mit der Zeichen-Tabelle</small></span>
+      <span class="dn" data-dn="rules"></span>
+    </button>
+
+    <button class="lesson-card" onclick="startEx(1)">
+      <span class="ic">🎯</span>
+      <span class="tx"><b class="ar-txt">1 — اِخْتَرِ الضَّمير</b><b class="de">1 — Wähle das Pronomen</b>
+        <small class="ar-txt">اُنْظُرْ إلى آخِرِ الكَلِمَة، ثُمَّ اخْتَرْ</small>
+        <small class="de">Schau auf das Wortende und wähle</small></span>
+      <span class="dn" data-dn="ex1"></span>
+    </button>
+
+    <button class="lesson-card" onclick="startEx(2)">
+      <span class="ic">🔤</span>
+      <span class="tx"><b class="ar-txt">2 — اِخْتَرِ الاسْم</b><b class="de">2 — Wähle das Nomen</b>
+        <small class="ar-txt">الضَّميرُ مَعْلوم — فَما الاسْمُ الَّذي يُناسِبُه؟</small>
+        <small class="de">Das Pronomen ist gegeben — welches Nomen passt?</small></span>
+      <span class="dn" data-dn="ex2"></span>
+    </button>
+
+    <button class="lesson-card" onclick="startEx(3)">
+      <span class="ic">🖼️</span>
+      <span class="tx"><b class="ar-txt">3 — الصّورَةُ وَالجُمْلَة</b><b class="de">3 — Bild und Satz</b>
+        <small class="ar-txt">مَنْ تَرى؟ اِخْتَرِ الجُمْلَةَ الصَّحيحَة</small>
+        <small class="de">Wen siehst du? Wähle den richtigen Satz</small></span>
+      <span class="dn" data-dn="ex3"></span>
+    </button>
+
+    <button class="lesson-card" onclick="startEx(4)">
+      <span class="ic">🔎</span>
+      <span class="tx"><b class="ar-txt">4 — كاشِفُ العَلامات</b><b class="de">4 — Der Zeichen-Detektiv</b>
+        <small class="ar-txt">كَلِماتٌ لا تَعْرِفُها — وَسَتَخْتارُ الصَّوابَ مَعَ ذلِك!</small>
+        <small class="de">Unbekannte Wörter — und du triffst trotzdem richtig!</small></span>
+      <span class="dn" data-dn="ex4"></span>
+    </button>
+
+    <button class="lesson-card" onclick="startEx(5)">
+      <span class="ic">🔄</span>
+      <span class="tx"><b class="ar-txt">5 — حَوِّلِ الجُمْلَة</b><b class="de">5 — Satz umwandeln</b>
+        <small class="ar-txt">مِنَ المُذَكَّرِ إلى المُؤَنَّثِ أَوِ المُثَنّى</small>
+        <small class="de">Vom Maskulinum ins Femininum oder in den Dual</small></span>
+      <span class="dn" data-dn="ex5"></span>
+    </button>
+
+    <button class="lesson-card" onclick="startEx(6)">
+      <span class="ic">👂</span>
+      <span class="tx"><b class="ar-txt">6 — اِسْمَعْ وَاخْتَرْ</b><b class="de">6 — Hören und wählen</b>
+        <small class="ar-txt">الأُذُنُ تُفَرِّقُ بَيْنَ أَنتَ وَأَنتِ</small>
+        <small class="de">Das Ohr unterscheidet anta und anti</small></span>
+      <span class="dn" data-dn="ex6"></span>
+    </button>
+
+    <button class="lesson-card" onclick="go('sheet')">
+      <span class="ic">🖨️</span>
+      <span class="tx"><b class="ar-txt">وَرَقَةُ العَمَل</b><b class="de">Arbeitsblatt</b>
+        <small class="ar-txt">تُطْبَعُ وَتُحَلُّ بِالقَلَم — مَعَ الحُلولِ لِلْأَهْل</small>
+        <small class="de">Zum Ausdrucken — mit Lösungen für die Eltern</small></span>
+    </button>
+  </div>
+</section>
+
+<!-- ═══════════ القَواعِد ═══════════ -->
+<section class="screen" id="rules">
+  <h2 class="title ar-txt" style="font-size:clamp(1.7rem,6.5vw,2.3rem)">القَواعِد</h2>
+  <h2 class="title de">Die Regeln</h2>
+  <div class="title-rule"></div>
+
+  <div class="rule">
+    <h3><span class="ar-txt">1 — مَنْ أُخاطِب؟</span><span class="de">1 — Wen spreche ich an?</span></h3>
+    <p class="ar-txt">حينَ أُكَلِّمُ شَخْصاً أَمامي، لا أَقولُ اسْمَهُ في كُلِّ مَرَّة. أَقولُ لَهُ: <b>أَنتَ</b>.
+      وهذِهِ الكَلِمَةُ تُسَمّى <b>ضَميرَ المُخاطَب</b>.</p>
+    <p class="de de-blk">Wenn ich jemanden anspreche, der vor mir steht, sage ich nicht jedes Mal seinen Namen,
+      sondern <b>du</b>. Im Arabischen heißt dieses Wort <b>Anredepronomen</b>.</p>
+    <div class="def">أَنتَ طالِب &nbsp;·&nbsp; أَنتِ طالِبة &nbsp;·&nbsp; أَنتما طالِبانِ</div>
+    <div class="de-note">Im Arabischen hängt die Form von zwei Dingen ab: <b>Junge oder Mädchen</b> und
+      <b>wie viele</b>. Darum gibt es nicht ein „du", sondern drei.</div>
+  </div>
+
+  <div class="rule">
+    <h3><span class="ar-txt">2 — أَنتَ لِلْوَلَد · أَنتِ لِلْبِنْت</span><span class="de">2 — anta für Jungen, anti für Mädchen</span></h3>
+    <p class="ar-txt">الكَلِمَتانِ تُكْتَبانِ بِنَفْسِ الحُروف! الفَرْقُ كُلُّهُ في الحَرَكَةِ الأَخيرَة:
+      <b class="m-c">فَتْحَة</b> لِلْوَلَد، وَ<b class="f-c">كَسْرَة</b> لِلْبِنْت. اِضْغَطْ لِتَسْمَعَ الفَرْق.</p>
+    <p class="de de-blk">Beide Wörter werden mit denselben Buchstaben geschrieben. Der ganze Unterschied
+      liegt im letzten Vokalzeichen: <b>a</b> für Jungen, <b>i</b> für Mädchen.
+      Tippen Sie an, um den Unterschied zu hören — das Ohr erkennt ihn leichter als das Auge.</p>
+    <div class="pros">
+      <button class="pro m" onclick="sayPro('anta')">
+        <span class="w">أَنتَ</span><span class="who">👦</span>
+        <span class="lb"><span class="ar-txt">لِوَلَدٍ واحِد</span><span class="de">ein Junge</span></span>
+      </button>
+      <button class="pro f" onclick="sayPro('anti')">
+        <span class="w">أَنتِ</span><span class="who">👧</span>
+        <span class="lb"><span class="ar-txt">لِبِنْتٍ واحِدَة</span><span class="de">ein Mädchen</span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="rule">
+    <h3><span class="ar-txt">3 — أَنتما لِاثْنَيْن</span><span class="de">3 — antumā für zwei</span></h3>
+    <p class="ar-txt">إذا كانَ أَمامي <b>شَخْصانِ</b> قُلْتُ لَهُما: <b class="d-c">أَنتما</b> —
+      سَواءٌ كانا وَلَدَيْنِ، أَوْ بِنْتَيْنِ، أَوْ وَلَداً وَبِنْتاً. ضَميرٌ واحِدٌ يَكْفي الثَّلاثَ الحالات.</p>
+    <p class="de de-blk">Stehen <b>zwei</b> Personen vor mir, sage ich <b>antumā</b> — egal ob zwei Jungen,
+      zwei Mädchen oder ein Junge und ein Mädchen. Ein Pronomen für alle drei Fälle.</p>
+    <div class="pros">
+      <button class="pro d" onclick="sayPro('antuma')">
+        <span class="w">أَنتما</span><span class="who">👦👦 &nbsp; 👧👧 &nbsp; 👦👧</span>
+        <span class="lb"><span class="ar-txt">لِشَخْصَيْنِ اثْنَيْن</span><span class="de">zwei Personen</span></span>
+      </button>
+    </div>
+    <div class="de-note">Dual (Zweizahl) gibt es im Deutschen nicht. „Ihr zwei" ist im Arabischen
+      eine eigene grammatische Form — nicht Plural, sondern genau zwei.</div>
+  </div>
+
+  <div class="rule">
+    <h3><span class="ar-txt">4 — جَدْوَلُ العَلامات</span><span class="de">4 — Die Zeichen-Tabelle</span></h3>
+    <p class="ar-txt">الاسْمُ الَّذي يَأْتي بَعْدَ الضَّميرِ <b>يَتَغَيَّرُ آخِرُه</b>. وَكُلُّ ضَميرٍ لَهُ عَلامَةٌ خاصَّة:</p>
+    <p class="de de-blk">Das Nomen nach dem Pronomen <b>verändert seine Endung</b>.
+      Jedes Pronomen hat sein eigenes Zeichen:</p>
+    <table class="signs">
+      <tr class="hd">
+        <td><span class="ar-txt">الضَّمير</span><span class="de">Pronomen</span></td>
+        <td><span class="ar-txt">العَلامَة</span><span class="de">Zeichen</span></td>
+        <td><span class="ar-txt">المِثال</span><span class="de">Beispiel</span></td>
+      </tr>
+      <tr><td class="pr m-c">أَنتَ</td><td class="sg">—</td><td class="ex">أَنتَ طالِب</td></tr>
+      <tr><td class="pr f-c">أَنتِ</td><td class="sg">ـة</td><td class="ex">أَنتِ طالِبة</td></tr>
+      <tr><td class="pr d-c">أَنتما</td><td class="sg">ـانِ</td><td class="ex">أَنتما طالِبانِ</td></tr>
+      <tr><td class="pr d-c">أَنتما</td><td class="sg">ـتانِ</td><td class="ex">أَنتما طالِبَتانِ</td></tr>
+    </table>
+    <div class="de-note"><b>Merkhilfe:</b> keine Endung → <i>anta</i> · Endung <b>-a</b> (ة) → <i>anti</i> ·
+      Endung <b>-āni</b> (ان) → <i>antumā</i>. Die beiden letzten Zeilen führen beide zu <i>antumā</i>:
+      ان für zwei Jungen, تان für zwei Mädchen.</div>
+  </div>
+
+  <div class="rule">
+    <h3><span class="ar-txt">5 — كاشِفُ العَلامات</span><span class="de">5 — Der Zeichen-Detektiv</span></h3>
+    <div class="detect">
+      <p class="ar-txt"><b>سِرُّ الدَّرْسِ كُلِّه:</b> لَسْتَ مُحْتاجاً إلى فَهْمِ الكَلِمَة!
+        يَكْفي أَنْ تَنْظُرَ إلى <b>آخِرِها</b>.</p>
+      <p class="de de-blk"><b>Das Geheimnis der ganzen Lektion:</b> Du musst das Wort gar nicht verstehen!
+        Es genügt, auf <b>seine Endung</b> zu schauen.</p>
+      <div class="steps">
+        <div class="step-i"><span class="n">1</span>
+          <span><span class="ar-txt">اُنْظُرْ إلى آخِرِ حَرْفٍ في الكَلِمَة.</span>
+                <span class="de">Schau auf den letzten Buchstaben.</span></span></div>
+        <div class="step-i"><span class="n">2</span>
+          <span><span class="ar-txt">تَجِدُ <b>انِ</b> أَوْ <b>تانِ</b>؟ ← الجَوابُ <b class="d-c">أَنتما</b>.</span>
+                <span class="de">Findest du <b>ان</b> oder <b>تان</b>? → <b>antumā</b>.</span></span></div>
+        <div class="step-i"><span class="n">3</span>
+          <span><span class="ar-txt">تَجِدُ <b>ة</b> وَحْدَها؟ ← الجَوابُ <b class="f-c">أَنتِ</b>.</span>
+                <span class="de">Findest du nur <b>ة</b>? → <b>anti</b>.</span></span></div>
+        <div class="step-i"><span class="n">4</span>
+          <span><span class="ar-txt">لا هذا وَلا ذاك؟ ← الجَوابُ <b class="m-c">أَنتَ</b>.</span>
+                <span class="de">Weder noch? → <b>anta</b>.</span></span></div>
+      </div>
+      <p style="margin-top:12px" class="ar-txt">جَرِّبْ: <b>خَزّافَتانِ</b> — لا تَعْرِفُ مَعْناها؟
+        لا يَهُمّ. آخِرُها <b>تانِ</b> ← <b class="d-c">أَنتما خَزّافَتانِ</b>. ✅</p>
+      <p class="de de-blk" style="margin-top:12px">Probe: <b>خَزّافَتانِ</b> — Sie kennen das Wort nicht?
+        Egal. Die Endung ist <b>تان</b> → <b>antumā</b>. ✅ (Es heißt „zwei Töpferinnen".)</p>
+    </div>
+    <div class="exbar">
+      <button class="btn main" onclick="startEx(1)">
+        <span class="ar-txt">هَيّا إلى التَّمْرينِ الأَوَّل</span><span class="de">Los zur ersten Übung</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ شاشَةُ التَّمارين ═══════════ -->
+<section class="screen" id="ex">
+  <div class="exhead">
+    <h2 id="ex-title"></h2>
+    <span class="counter" id="ex-count"></span>
+  </div>
+  <div class="task" id="ex-task"></div>
+  <div class="qbox" id="ex-q"></div>
+  <div class="opts" id="ex-opts"></div>
+  <div class="fb" id="ex-fb"></div>
+  <div class="exbar">
+    <button class="btn" onclick="go('home')">
+      <span class="ar-txt">القائِمَة</span><span class="de">Menü</span>
+    </button>
+    <button class="btn main" id="ex-next" onclick="nextQ()" disabled>
+      <span class="ar-txt">التّالي ←</span><span class="de">Weiter →</span>
+    </button>
+  </div>
+</section>
+
+<!-- ═══════════ النَّتيجَة ═══════════ -->
+<section class="screen" id="done">
+  <div class="result">
+    <div class="big" id="dn-emo">🎉</div>
+    <img class="winlogo" id="dn-logo" src="https://res.cloudinary.com/difo1j3ol/image/upload/v1778521078/%D8%A7%D9%84%D9%84%D9%88%D8%BA%D9%88_anabeh.png" alt="">
+    <h2 class="ar-txt" id="dn-ar">أَحْسَنْت!</h2>
+    <h2 class="de" id="dn-de">Sehr gut!</h2>
+    <div class="score" id="dn-score"></div>
+    <p class="ar-txt" id="dn-msg-ar"></p>
+    <p class="de" id="dn-msg-de"></p>
+    <div class="exbar" style="max-width:420px;margin:22px auto 0">
+      <button class="btn" onclick="retryEx()">
+        <span class="ar-txt">🔁 أَعِدْ</span><span class="de">🔁 Nochmal</span>
+      </button>
+      <button class="btn main" onclick="go('home')">
+        <span class="ar-txt">القائِمَة</span><span class="de">Menü</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ وَرَقَةُ العَمَل ═══════════ -->
+<section class="screen" id="sheet">
+  <h2 class="title ar-txt" style="font-size:clamp(1.7rem,6.5vw,2.3rem)">وَرَقَةُ العَمَل</h2>
+  <h2 class="title de">Arbeitsblatt</h2>
+  <div class="title-rule"></div>
+  <div class="task">
+    <span class="ar-txt">اِطْبَعِ الصَّفْحَة، ثُمَّ قُصَّ الحُلولَ عِنْدَ الخَطِّ المُنَقَّطِ ✂️ قَبْلَ إعْطائِها لِلطِّفْل.</span>
+    <span class="de">Seite ausdrucken, dann die Lösungen an der gestrichelten Linie ✂️ abschneiden,
+      bevor Sie das Blatt dem Kind geben.</span>
+  </div>
+  <div class="ws" id="wsbox"></div>
+  <div class="exbar printbtn">
+    <button class="btn" onclick="go('home')"><span class="ar-txt">القائِمَة</span><span class="de">Menü</span></button>
+    <button class="btn main" onclick="window.print()">🖨️ <span class="ar-txt">اِطْبَع</span><span class="de">Drucken</span></button>
+  </div>
+</section>
+
+</div>
+
+<script>
+/* ════════════════════════════════════════════════════════════
+   ① التَّسْجيلاتُ الصَّوْتِيَّة — تُمْلَأُ لاحِقاً بِرَوابِطِ Cloudinary
+      ما دامَ المِفْتاحُ فارِغاً يَنْطِقُ المُتَصَفِّحُ الكَلِمَةَ مُؤَقَّتاً
+   ════════════════════════════════════════════════════════════ */
+const AUDIO = {
+  'anta'   : 'https://res.cloudinary.com/difo1j3ol/video/upload/v1798575043/%D8%A7%D9%86%D8%AA%D9%8E_qchtys.mp4',   /* أَنتَ */
+  'anti'   : 'https://res.cloudinary.com/difo1j3ol/video/upload/v1798575044/%D8%A7%D9%86%D8%AA%D9%90_eyixoq.mp4',   /* أَنتِ */
+  'antuma' : 'https://res.cloudinary.com/difo1j3ol/video/upload/v1798575044/%D8%A7%D9%86%D8%AA%D9%85%D8%A7_h9mhz8.mp4',   /* أَنتما */
+  /* جُمَلُ التَّمْرينِ السّادِس — اِسْمَعْ وَاخْتَرْ (ثابِتَةٌ لا تَتَغَيَّر) */
+  'L1':'https://res.cloudinary.com/difo1j3ol/video/upload/v1798575043/%D8%A7%D9%86%D8%AA_%D9%86%D8%B4%D9%8A%D8%B7_mrsz8a.mp4',   /* أَنتَ نَشيط        */
+  'L2':'https://res.cloudinary.com/difo1j3ol/video/upload/v1798575043/%D8%A7%D9%86%D8%AA_%D9%86%D8%B4%D9%8A%D8%B7%D8%A9_wkpdkk.mp4',   /* أَنتِ نَشيطة       */
+  'L3':'https://res.cloudinary.com/difo1j3ol/video/upload/v1798575043/%D8%A7%D9%86%D8%AA%D9%85%D8%A7_%D9%85%D8%B9%D9%84%D9%85%D8%A7%D9%86_livyki.mp4',   /* أَنتما مُعَلِّمانِ   */
+  'L4':'https://res.cloudinary.com/difo1j3ol/video/upload/v1798575043/%D8%A7%D9%86%D8%AA%D9%85%D8%A7_%D8%B7%D8%A8%D9%8A%D8%A8%D8%AA%D8%A7%D9%86_robvpr.mp4',   /* أَنتما طَبيبَتانِ   */
+  'L5':'https://res.cloudinary.com/difo1j3ol/video/upload/v1798575043/%D8%A7%D9%86%D8%AA_%D9%83%D8%A7%D8%AA%D8%A8%D8%A9_p4nqoh.mp4',   /* أَنتِ كاتِبة       */
+  'L6':'https://res.cloudinary.com/difo1j3ol/video/upload/v1798575045/%D8%A7%D9%86%D8%AA_%D8%B4%D8%AC%D8%A7%D8%B9_fr0tcr.mp4',   /* أَنتَ شُجاع        */
+  'L7':'https://res.cloudinary.com/difo1j3ol/video/upload/v1798575045/%D8%A7%D9%86%D8%AA%D9%85%D8%A7_%D9%84%D8%A7%D8%B9%D8%A8%D8%A7%D9%86_wzifr0.mp4',   /* أَنتما لاعِبانِ    */
+  'L8':'https://res.cloudinary.com/difo1j3ol/video/upload/v1798575045/%D8%A7%D9%86%D8%AA_%D9%85%D8%AC%D8%AA%D9%87%D8%AF%D8%A9_tev4gs.mp4'    /* أَنتِ مُجْتَهِدة    */
+};
+
+/* جُمَلُ الاسْتِماعِ ثابِتَةٌ لِتُطابِقَ التَّسْجيلاتِ أَعْلاه */
+const LISTEN = [
+  {k:'L1', base:'نَشيط',   f:'m'},
+  {k:'L2', base:'نَشيط',   f:'f'},
+  {k:'L3', base:'مُعَلِّم', f:'dm'},
+  {k:'L4', base:'طَبيب',   f:'df'},
+  {k:'L5', base:'كاتِب',   f:'f'},
+  {k:'L6', base:'شُجاع',   f:'m'},
+  {k:'L7', base:'لاعِب',   f:'dm'},
+  {k:'L8', base:'مُجْتَهِد', f:'f'}
+];
+
+/* ════════ ② المُفْرَدات ════════
+   كُلُّها صِفاتٌ وَمِهَنٌ تَنْضَبِطُ بِالقاعِدَةِ مِئَةً في المِئَة */
+const WORDS = [
+  {m:'طالِب',    f:'طالِبة',    dm:'طالِبانِ',    df:'طالِبَتانِ',    de:'Schüler'},
+  {m:'مُعَلِّم',  f:'مُعَلِّمة',  dm:'مُعَلِّمانِ',  df:'مُعَلِّمَتانِ',  de:'Lehrer'},
+  {m:'كاتِب',    f:'كاتِبة',    dm:'كاتِبانِ',    df:'كاتِبَتانِ',    de:'Schreiber'},
+  {m:'قارِئ',    f:'قارِئة',    dm:'قارِئانِ',    df:'قارِئَتانِ',    de:'Leser'},
+  {m:'لاعِب',    f:'لاعِبة',    dm:'لاعِبانِ',    df:'لاعِبَتانِ',    de:'Spieler'},
+  {m:'رَسّام',   f:'رَسّامة',   dm:'رَسّامانِ',   df:'رَسّامَتانِ',   de:'Maler'},
+  {m:'طَبيب',    f:'طَبيبة',    dm:'طَبيبانِ',    df:'طَبيبَتانِ',    de:'Arzt'},
+  {m:'مُهَنْدِس', f:'مُهَنْدِسة', dm:'مُهَنْدِسانِ', df:'مُهَنْدِسَتانِ', de:'Ingenieur'},
+  {m:'نَشيط',    f:'نَشيطة',    dm:'نَشيطانِ',    df:'نَشيطَتانِ',    de:'aktiv'},
+  {m:'مُجْتَهِد', f:'مُجْتَهِدة', dm:'مُجْتَهِدانِ', df:'مُجْتَهِدَتانِ', de:'fleißig'},
+  {m:'كَريم',    f:'كَريمة',    dm:'كَريمانِ',    df:'كَريمَتانِ',    de:'großzügig'},
+  {m:'صادِق',    f:'صادِقة',    dm:'صادِقانِ',    df:'صادِقَتانِ',    de:'ehrlich'},
+  {m:'نَظيف',    f:'نَظيفة',    dm:'نَظيفانِ',    df:'نَظيفَتانِ',    de:'sauber'},
+  {m:'سَريع',    f:'سَريعة',    dm:'سَريعانِ',    df:'سَريعَتانِ',    de:'schnell'},
+  {m:'شُجاع',    f:'شُجاعة',    dm:'شُجاعانِ',    df:'شُجاعَتانِ',    de:'mutig'},
+  {m:'مُؤَدَّب',  f:'مُؤَدَّبة',  dm:'مُؤَدَّبانِ',  df:'مُؤَدَّبَتانِ',  de:'höflich'}
+];
+
+/* كَلِماتٌ غَريبَةٌ لِتَمْرينِ «كاشِفِ العَلامات» — حَقيقِيَّةٌ لكِنْ غَيْرُ مَأْلوفَة */
+const STRANGE = [
+  {w:'خَزّاف',        p:'anta',   ar:'صانِعُ الفَخّار',              de:'Töpfer'},
+  {w:'صَيْدَلانِيَّة',  p:'anti',   ar:'مَنْ تَبيعُ الدَّواء',          de:'Apothekerin'},
+  {w:'مِعْمارِيّانِ',   p:'antuma', ar:'مُهَنْدِسا البِناء',           de:'zwei Architekten'},
+  {w:'حَدّادة',        p:'anti',   ar:'مَنْ تَعْمَلُ بِالحَديد',       de:'Schmiedin'},
+  {w:'صَيّادانِ',      p:'antuma', ar:'مَنْ يَصْطادانِ السَّمَك',      de:'zwei Fischer'},
+  {w:'نَسّاج',        p:'anta',   ar:'مَنْ يَنْسُجُ الثِّياب',         de:'Weber'},
+  {w:'عَطّارة',        p:'anti',   ar:'مَنْ تَبيعُ العُطورَ وَالتَّوابِل', de:'Gewürzhändlerin'},
+  {w:'دَبّاغانِ',      p:'antuma', ar:'مَنْ يُعالِجانِ الجُلود',       de:'zwei Gerber'},
+  {w:'نَقّاشَتانِ',     p:'antuma', ar:'مَنْ تَنْقُشانِ الزَّخارِف',     de:'zwei Graveurinnen'},
+  {w:'جَوْهَرِيّ',      p:'anta',   ar:'مَنْ يَبيعُ الجَواهِر',         de:'Juwelier'}
+];
+
+const PRO = {
+  anta  : {w:'أَنتَ',   cls:'m-c', de:'anta (ein Junge)'},
+  anti  : {w:'أَنتِ',   cls:'f-c', de:'anti (ein Mädchen)'},
+  antuma: {w:'أَنتما', cls:'d-c', de:'antumā (zwei)'}
+};
+
+/* ════════ ③ أَدَواتٌ عامَّة ════════ */
+let LANG = 'ar';
+
+function setLang(l){
+  LANG = l;
+  document.body.classList.toggle('lang-ar', l === 'ar');
+  document.body.classList.toggle('lang-de', l === 'de');
+  document.documentElement.lang = l;
+  document.documentElement.dir = (l === 'ar') ? 'rtl' : 'ltr';
+  document.getElementById('langbtn').textContent = (l === 'ar') ? 'DE Deutsch' : 'AR العَرَبِيَّة';
+  if(CUR) renderQ();
+  drawSheet();
+  try{ localStorage.setItem('alamin-dm-lang', l); }catch(e){}
+}
+function toggleLang(){ setLang(LANG === 'ar' ? 'de' : 'ar'); }
+
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
+  const el = document.getElementById(id);
+  if(el) el.classList.add('on');
+  document.querySelectorAll('.navbtn').forEach(b=>b.classList.remove('active'));
+  const nb = document.getElementById('nav-' + id);
+  if(nb) nb.classList.add('active');
+  if(id === 'home'){ CUR = null; drawDone(); }
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function shuffle(a){
+  a = a.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function pick(n, arr){ return shuffle(arr).slice(0, n); }
+
+/* ── النُّجوم ── */
+function stars(){ try{ return parseInt(localStorage.getItem('alamin-dm-stars') || '0', 10); }catch(e){ return 0; } }
+function addStar(n){
+  try{ localStorage.setItem('alamin-dm-stars', String(stars() + n)); }catch(e){}
+  drawStars();
+}
+function drawStars(){ document.getElementById('starpill').textContent = '⭐ ' + stars(); }
+
+/* ── ما أُنْجِز ── */
+function doneMap(){
+  try{ return JSON.parse(localStorage.getItem('alamin-dm-done') || '{}'); }catch(e){ return {}; }
+}
+function markDone(key){
+  const d = doneMap(); d[key] = 1;
+  try{ localStorage.setItem('alamin-dm-done', JSON.stringify(d)); }catch(e){}
+  drawDone();
+}
+function drawDone(){
+  const d = doneMap();
+  document.querySelectorAll('[data-dn]').forEach(s=>{
+    s.textContent = d[s.dataset.dn] ? '✅' : '';
+  });
+}
+
+/* ── الصَّوْت ── */
+let VOICES = [];
+function loadVoices(){ try{ VOICES = speechSynthesis.getVoices() || []; }catch(e){} }
+loadVoices();
+if(window.speechSynthesis) speechSynthesis.onvoiceschanged = loadVoices;
+
+function speak(text){
+  if(!window.speechSynthesis) return;
+  try{
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'ar-SA'; u.rate = .55; u.pitch = 1;
+    const v = VOICES.find(x => (x.lang || '').indexOf('ar') === 0);
+    if(v) u.voice = v;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+/* ── نَغَماتٌ قَصيرَةٌ مُوَلَّدَة ── */
+let AC = null;
+function ac(){ try{ if(!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){} return AC; }
+function tone(f, st, d, t, v){
+  const c = ac(); if(!c) return;
+  try{
+    const o = c.createOscillator(), g = c.createGain();
+    o.type = t || 'sine'; o.frequency.value = f; o.connect(g); g.connect(c.destination);
+    const x = c.currentTime + st;
+    g.gain.setValueAtTime(0, x);
+    g.gain.linearRampToValueAtTime(v || .16, x + .02);
+    g.gain.exponentialRampToValueAtTime(.0001, x + d);
+    o.start(x); o.stop(x + d + .05);
+  }catch(e){}
+}
+function sndOk(){ [660,880,1174].forEach((f,i)=>tone(f, i*.09, .28, 'triangle', .15)); }
+function sndNo(){ tone(300,0,.16,'sawtooth',.09); tone(200,.14,.24,'sawtooth',.09); }
+
+/* ── التَّصْفيقُ وَالزّينَة ── */
+const CLAP = 'https://res.cloudinary.com/difo1j3ol/video/upload/v1789808472/Clap_Sound_Effect_%D8%B5%D9%88%D8%AA_%D8%AA%D8%B5%D9%81%D9%8A%D9%82_hbauxc.mp3';
+const LOGO = 'https://res.cloudinary.com/difo1j3ol/image/upload/v1778521078/%D8%A7%D9%84%D9%84%D9%88%D8%BA%D9%88_anabeh.png';
+let clapA = null;
+function applause(delay){
+  try{
+    if(!clapA){ clapA = new Audio(CLAP); clapA.preload = 'auto'; }
+    setTimeout(function(){
+      try{ clapA.currentTime = 0; clapA.volume = .85;
+           const pr = clapA.play(); if(pr && pr.catch) pr.catch(()=>{}); }catch(e){}
+    }, (delay || 0) * 1000);
+  }catch(e){}
+}
+function fanfare(){ [523,659,784,1046,1318].forEach((f,i)=>tone(f, i*.13, .5, 'triangle', .14)); applause(.5); }
+function one(a){ return a[Math.floor(Math.random() * a.length)]; }
+function confetti(n, emo, logos){
+  const box = document.getElementById('confetti'); if(!box) return;
+  emo = emo || ['🎉','⭐','✨','🌟','🎊'];
+  const drop = el=>{
+    el.className = 'conf';
+    el.style.right = (Math.random() * 100) + '%';
+    el.style.animationDuration = (1.6 + Math.random() * 1.4) + 's';
+    el.style.animationDelay = (Math.random() * .4) + 's';
+    box.appendChild(el);
+    setTimeout(()=>el.remove(), 3800);
+  };
+  for(let i = 0; i < n; i++){ const sp = document.createElement('span'); sp.textContent = one(emo); drop(sp); }
+  for(let i = 0; i < (logos || 0); i++){
+    const sp = document.createElement('span'), im = document.createElement('img');
+    im.src = LOGO; im.alt = ''; sp.appendChild(im); drop(sp);
+  }
+}
+
+let CURAUD = null;
+function play(key, fallbackText, btn){
+  const url = AUDIO[key];
+  if(url){
+    try{ if(CURAUD){ CURAUD.pause(); } }catch(e){}
+    CURAUD = new Audio(url);
+    if(btn){ btn.classList.add('playing'); CURAUD.onended = ()=>btn.classList.remove('playing'); }
+    CURAUD.play().catch(()=>{ speak(fallbackText); if(btn) btn.classList.remove('playing'); });
+  }else{
+    speak(fallbackText);
+    if(btn){ btn.classList.add('playing'); setTimeout(()=>btn.classList.remove('playing'), 900); }
+  }
+}
+function sayPro(k){ play(k, PRO[k].w, event && event.currentTarget); }
+
+/* ════════ ④ بِناءُ أَسْئِلَةِ التَّمارين ════════ */
+
+/* 1 — اِخْتَرِ الضَّمير */
+function buildEx1(){
+  const forms = ['m','f','dm','df'];
+  return pick(10, WORDS).map((w, i)=>{
+    const f = forms[i % 4];
+    const ans = (f === 'm') ? 'anta' : (f === 'f') ? 'anti' : 'antuma';
+    return {type:'pro', word:w[f], de:w.de, ans:ans};
+  });
+}
+
+/* 2 — اِخْتَرِ الاسْم */
+function buildEx2(){
+  const keys = ['anta','anti','antuma'];
+  return pick(10, WORDS).map((w, i)=>{
+    const k = keys[i % 3];
+    let correct, others;
+    if(k === 'anta'){      correct = w.m;  others = [w.f, w.dm]; }
+    else if(k === 'anti'){ correct = w.f;  others = [w.m, w.df]; }
+    else{                  correct = w.dm; others = [w.m, w.f];  }
+    return {type:'word', pro:k, de:w.de, correct:correct, opts:shuffle([correct].concat(others))};
+  });
+}
+
+/* 3 — الصّورَةُ وَالجُمْلَة */
+function buildEx3(){
+  const scenes = [
+    {emo:'👦',    k:'anta',   fld:'m',  deS:'ein Junge'},
+    {emo:'👧',    k:'anti',   fld:'f',  deS:'ein Mädchen'},
+    {emo:'👦👦', k:'antuma', fld:'dm', deS:'zwei Jungen'},
+    {emo:'👧👧', k:'antuma', fld:'df', deS:'zwei Mädchen'},
+    {emo:'👦👧', k:'antuma', fld:'dm', deS:'ein Junge und ein Mädchen'}
+  ];
+  const ws = pick(8, WORDS);
+  return ws.map((w, i)=>{
+    const sc = scenes[i % 5];
+    const correct = PRO[sc.k].w + ' ' + w[sc.fld];
+    const pool = [
+      PRO.anta.w   + ' ' + w.m,
+      PRO.anti.w   + ' ' + w.f,
+      PRO.antuma.w + ' ' + w.dm,
+      PRO.antuma.w + ' ' + w.df
+    ].filter(s => s !== correct);
+    return {type:'sent', emo:sc.emo, deS:sc.deS, de:w.de,
+            correct:correct, opts:shuffle([correct].concat(pick(2, pool)))};
+  });
+}
+
+/* 4 — كاشِفُ العَلامات */
+function buildEx4(){
+  return shuffle(STRANGE).map(s => ({type:'pro', word:s.w, ans:s.p,
+                                   revAr:s.ar, revDe:s.de, strange:true}));
+}
+
+/* 5 — حَوِّلِ الجُمْلَة */
+function buildEx5(){
+  const tasks = [
+    {from:'m', to:'f',  arT:'إلى المُؤَنَّث',       deT:'ins Femininum'},
+    {from:'m', to:'dm', arT:'إلى المُثَنّى',        deT:'in den Dual'},
+    {from:'f', to:'df', arT:'إلى المُثَنّى',        deT:'in den Dual'},
+    {from:'f', to:'m',  arT:'إلى المُذَكَّر',        deT:'ins Maskulinum'}
+  ];
+  return pick(8, WORDS).map((w, i)=>{
+    const t = tasks[i % 4];
+    const srcPro = (t.from === 'm') ? 'anta' : 'anti';
+    const dstPro = (t.to === 'f') ? 'anti' : (t.to === 'm') ? 'anta' : 'antuma';
+    const correct = PRO[dstPro].w + ' ' + w[t.to];
+    const pool = ['m','f','dm','df']
+      .filter(x => x !== t.to)
+      .map(x => PRO[(x === 'm') ? 'anta' : (x === 'f') ? 'anti' : 'antuma'].w + ' ' + w[x])
+      .filter(s => s !== correct);
+    return {type:'turn', src:PRO[srcPro].w + ' ' + w[t.from], arT:t.arT, deT:t.deT, de:w.de,
+            correct:correct, opts:shuffle([correct].concat(pick(2, pool)))};
+  });
+}
+
+/* 6 — اِسْمَعْ وَاخْتَرْ */
+function buildEx6(){
+  return shuffle(LISTEN).map(it=>{
+    const w = WORDS.find(x => x.m === it.base);
+    const k = (it.f === 'm') ? 'anta' : (it.f === 'f') ? 'anti' : 'antuma';
+    const correct = PRO[k].w + ' ' + w[it.f];
+    const pool = ['m','f','dm','df'].filter(x => x !== it.f)
+      .map(x => PRO[(x === 'm') ? 'anta' : (x === 'f') ? 'anti' : 'antuma'].w + ' ' + w[x])
+      .filter(s => s !== correct);
+    return {type:'listen', key:it.k, de:w.de,
+            correct:correct, opts:shuffle([correct].concat(pick(2, pool)))};
+  });
+}
+
+const EX = {
+  1:{build:buildEx1, ar:'1 — اِخْتَرِ الضَّمير', de:'1 — Wähle das Pronomen',
+     tAr:'اُنْظُرْ إلى آخِرِ الكَلِمَة: هَلْ فيها <b>ة</b>؟ أَمْ <b>انِ</b>؟ أَمْ لا شَيْء؟ ثُمَّ اخْتَرِ الضَّميرَ المُناسِب.',
+     tDe:'Schau auf die Endung: <b>ة</b>? <b>ان</b>? oder nichts? Wähle dann das passende Pronomen.'},
+  2:{build:buildEx2, ar:'2 — اِخْتَرِ الاسْم', de:'2 — Wähle das Nomen',
+     tAr:'الضَّميرُ أَمامَك. أَيُّ الأَسْماءِ الثَّلاثَةِ يُناسِبُهُ بِعَلامَتِه؟',
+     tDe:'Das Pronomen ist gegeben. Welches der drei Nomen passt zu seinem Zeichen?'},
+  3:{build:buildEx3, ar:'3 — الصّورَةُ وَالجُمْلَة', de:'3 — Bild und Satz',
+     tAr:'اُنْظُرْ إلى الصّورَة: كَمْ شَخْصاً؟ وَلَدٌ أَمْ بِنْت؟ ثُمَّ اخْتَرِ الجُمْلَةَ الصَّحيحَة.',
+     tDe:'Schau das Bild an: Wie viele Personen? Junge oder Mädchen? Wähle dann den richtigen Satz.'},
+  4:{build:buildEx4, ar:'4 — كاشِفُ العَلامات', de:'4 — Der Zeichen-Detektiv',
+     tAr:'هذِهِ كَلِماتٌ صَعْبَةٌ لَنْ تَعْرِفَ مَعْناها — <b>وَلا تَحْتاجُ أَنْ تَعْرِفَه!</b> اُنْظُرْ إلى آخِرِها فَقَط. وَسَيَظْهَرُ لَكَ المَعْنى بَعْدَ الإجابَة.',
+     tDe:'Diese Wörter kennen Sie nicht — <b>und das ist auch nicht nötig!</b> Schauen Sie nur auf die Endung. Die Bedeutung erscheint nach der Antwort.'},
+  5:{build:buildEx5, ar:'5 — حَوِّلِ الجُمْلَة', de:'5 — Satz umwandeln',
+     tAr:'اِقْرَأِ الجُمْلَة، ثُمَّ حَوِّلْها كَما هُوَ مَطْلوب. اِنْتَبِهْ: يَتَغَيَّرُ الضَّميرُ <b>وَالاسْمُ</b> مَعاً.',
+     tDe:'Lies den Satz und wandle ihn um. Achtung: Pronomen <b>und</b> Nomen ändern sich beide.'},
+  6:{build:buildEx6, ar:'6 — اِسْمَعْ وَاخْتَرْ', de:'6 — Hören und wählen',
+     tAr:'اِضْغَطْ عَلى الزِّرِّ لِتَسْمَعَ الجُمْلَة، ثُمَّ اخْتَرْها مِنْ بَيْنِ الجُمَلِ المَكْتوبَة. أَعِدِ الاسْتِماعَ كَما تَشاء.',
+     tDe:'Auf den Knopf tippen, um den Satz zu hören, dann den geschriebenen Satz wählen. Beliebig oft anhören.'}
+};
+
+/* ════════ ⑤ تَشْغيلُ التَّمارين ════════ */
+let CUR = null, QS = [], IDX = 0, SCORE = 0, LOCKED = false, FIRST = true;
+
+function startEx(n){
+  CUR = n; QS = EX[n].build(); IDX = 0; SCORE = 0;
+  go('ex');
+  document.querySelectorAll('.navbtn').forEach(b=>b.classList.remove('active'));
+  const nb = document.getElementById('nav-ex' + n);
+  if(nb) nb.classList.add('active');
+  renderQ();
+}
+function retryEx(){ if(CUR) startEx(CUR); }
+
+function renderQ(){
+  if(!CUR) return;
+  const meta = EX[CUR], q = QS[IDX];
+  document.getElementById('ex-title').textContent = (LANG === 'ar') ? meta.ar : meta.de;
+  document.getElementById('ex-count').textContent = (IDX + 1) + ' / ' + QS.length;
+  document.getElementById('ex-task').innerHTML = (LANG === 'ar') ? meta.tAr : meta.tDe;
+
+  const box  = document.getElementById('ex-q');
+  const opts = document.getElementById('ex-opts');
+  const fb   = document.getElementById('ex-fb');
+  fb.textContent = ''; fb.className = 'fb';
+  document.getElementById('ex-next').disabled = true;
+  LOCKED = false; FIRST = true;
+  opts.innerHTML = '';
+
+  /* ── السُّؤال ── */
+  if(q.type === 'pro'){
+    box.innerHTML = '<div class="sent"><span class="blank"></span> '
+      + '<span class="' + (q.strange ? 'unknown' : '') + '">' + q.word + '</span></div>'
+      + (q.strange ? '<div class="hintword" id="reveal"></div>'
+                   : (LANG === 'de'
+                      ? '<div class="hintword show" style="color:var(--ink-soft)">' + q.de + '</div>'
+                      : ''));
+    ['anta','anti','antuma'].forEach(k=>{
+      opts.appendChild(mkOpt(PRO[k].w, k === q.ans, PRO[k].de, k));
+    });
+
+  }else if(q.type === 'word'){
+    box.innerHTML = '<div class="sent"><span class="' + PRO[q.pro].cls + '">' + PRO[q.pro].w
+      + '</span> <span class="blank"></span></div>';
+    q.opts.forEach(o => opts.appendChild(mkOpt(o, o === q.correct, '', null, true)));
+
+  }else if(q.type === 'sent'){
+    box.innerHTML = '<div class="emoji-big">' + q.emo + '</div>'
+      + '<div style="color:var(--ink-soft);font-size:.9rem;margin-top:6px">'
+      + (LANG === 'ar' ? '' : q.deS) + '</div>';
+    q.opts.forEach(o => opts.appendChild(mkOpt(o, o === q.correct, '', null, true)));
+
+  }else if(q.type === 'turn'){
+    box.innerHTML = '<div class="sent">' + q.src + '</div>'
+      + '<div style="margin-top:10px;font-weight:800;color:var(--gold-dk)">⟵ '
+      + (LANG === 'ar' ? q.arT : q.deT) + '</div>';
+    q.opts.forEach(o => opts.appendChild(mkOpt(o, o === q.correct, '', null, true)));
+
+  }else if(q.type === 'listen'){
+    box.innerHTML = '<button class="sound" id="lsn">🔊</button>'
+      + '<div style="color:var(--ink-soft);font-size:.92rem;margin-top:8px">'
+      + (LANG === 'ar' ? 'اِضْغَطْ لِتَسْمَع' : 'Zum Hören tippen') + '</div>';
+    const lb = document.getElementById('lsn');
+    lb.onclick = ()=> play(q.key, q.correct, lb);
+    setTimeout(()=> play(q.key, q.correct, lb), 350);
+    q.opts.forEach(o => opts.appendChild(mkOpt(o, o === q.correct, '', null, true)));
+  }
+}
+
+function mkOpt(label, isRight, deLabel, proKey, small){
+  const b = document.createElement('button');
+  b.className = 'opt' + (small ? ' sm' : '');
+  if(proKey) b.classList.add(PRO[proKey].cls);
+  b.innerHTML = label + (deLabel && LANG === 'de' ? '<small>' + deLabel + '</small>' : '');
+  b.onclick = ()=> answer(b, isRight);
+  return b;
+}
+
+const GOOD_AR = ['أَحْسَنْت! 🌟','مُمْتاز! 🎉','بِالضَّبْط! ✅','رائِع! 👏'];
+const GOOD_DE = ['Sehr gut! 🌟','Ausgezeichnet! 🎉','Genau richtig! ✅','Klasse! 👏'];
+const BAD_AR  = ['لَيْسَ بَعْد — اُنْظُرْ إلى آخِرِ الكَلِمَة.','حاوِلْ مَرَّةً أُخْرى. أَيْنَ العَلامَة؟','قَريب! رَكِّزْ عَلى آخِرِ حَرْف.'];
+const BAD_DE  = ['Noch nicht — schau auf die Endung.','Versuch es nochmal. Wo ist das Zeichen?','Fast! Achte auf den letzten Buchstaben.'];
+
+function answer(btn, right){
+  if(LOCKED) return;
+  const fb = document.getElementById('ex-fb');
+  if(right){
+    LOCKED = true;
+    btn.classList.add('ok','done','pop');
+    document.querySelectorAll('#ex-opts .opt').forEach(b=>b.classList.add('done'));
+    fb.className = 'fb good';
+    sndOk();
+    confetti(FIRST ? 10 : 5, ['⭐','✨','🌟'], 0);
+    if(FIRST){
+      SCORE++;
+      fb.textContent = (LANG === 'ar') ? GOOD_AR[IDX % 4] : GOOD_DE[IDX % 4];
+    }else{
+      fb.textContent = (LANG === 'ar') ? 'صَحيحٌ الآن 👍' : 'Jetzt richtig 👍';
+    }
+    const q = QS[IDX];
+    if(q.revAr){
+      const r = document.getElementById('reveal');
+      if(r){
+        r.textContent = '🔎 ' + q.word + ' = ' + (LANG === 'ar' ? q.revAr : q.revDe);
+        r.classList.add('show');
+      }
+    }
+    if(FIRST) addStar(1);
+    document.getElementById('ex-next').disabled = false;
+  }else{
+    FIRST = false;
+    sndNo();
+    btn.classList.add('no');
+    btn.disabled = true;
+    fb.className = 'fb bad';
+    fb.textContent = (LANG === 'ar') ? BAD_AR[IDX % 3] : BAD_DE[IDX % 3];
+  }
+}
+
+function nextQ(){
+  IDX++;
+  if(IDX >= QS.length){ finish(); return; }
+  renderQ();
+}
+
+function finish(){
+  const pct  = Math.round(SCORE / QS.length * 100);
+  const win  = pct >= 60;                       /* حَدُّ النَّجاح */
+  const full = (SCORE === QS.length);
+
+  document.getElementById('dn-emo').textContent = full ? '🏆' : win ? '🎉' : '💪';
+  document.getElementById('dn-ar').textContent  = full ? 'عَلامَةٌ كامِلَة!' : win ? 'أَحْسَنْت!' : 'واصِلْ، أَنتَ تَتَحَسَّن!';
+  document.getElementById('dn-de').textContent  = full ? 'Volle Punktzahl!' : win ? 'Sehr gut gemacht!' : 'Weiter so, du wirst besser!';
+  document.getElementById('dn-score').textContent = SCORE + ' / ' + QS.length + '  ·  ' + pct + '%';
+  document.getElementById('dn-msg-ar').textContent = win
+    ? 'أَصَبْتَ ' + SCORE + ' مِنْ ' + QS.length + ' مِنْ أَوَّلِ مُحاوَلَة. مُمْتاز!'
+    : 'تُحْتَسَبُ الإجابَةُ الصَّحيحَةُ مِنَ المُحاوَلَةِ الأولى فَقَط. أَعِدِ التَّمْرينَ وَسَتَرى الفَرْق.';
+  document.getElementById('dn-msg-de').textContent = win
+    ? 'Du hast ' + SCORE + ' Sterne im ersten Versuch geholt. Ausgezeichnet!'
+    : 'Gezählt wird nur die richtige Antwort beim ersten Versuch. Wiederhole die Übung — du schaffst das.';
+
+  const lg = document.getElementById('dn-logo');
+  if(lg) lg.classList.toggle('show', win);
+
+  markDone('ex' + CUR);
+  go('done');
+
+  if(win){
+    fanfare();
+    confetti(34, ['🎉','⭐','✨','🌟','🎊'], 2);
+    setTimeout(()=>confetti(26, ['⭐','🌟','✨'], 1), 900);
+    setTimeout(()=>confetti(20, ['🎉','🎊','⭐'], 1), 1800);
+  }
+}
+
+/* ════════ ⑥ وَرَقَةُ العَمَل ════════ */
+let WS1 = [], WS2 = [];
+function makeSheet(){
+  const forms = ['m','f','dm','df'];
+  WS1 = pick(8, WORDS).map((w, i)=>{
+    const f = forms[i % 4];
+    return {word:w[f], ans:(f === 'm') ? 'أَنتَ' : (f === 'f') ? 'أَنتِ' : 'أَنتما'};
+  });
+  const t = [['m','f'],['m','dm'],['f','df'],['f','m'],['m','f'],['m','dm']];
+  WS2 = pick(6, WORDS).map((w, i)=>{
+    const [a, b] = t[i % 6];
+    const pa = (a === 'm') ? 'أَنتَ' : 'أَنتِ';
+    const pb = (b === 'f') ? 'أَنتِ' : (b === 'm') ? 'أَنتَ' : 'أَنتما';
+    const arT = (b === 'f') ? 'لِلْبِنْت' : (b === 'm') ? 'لِلْوَلَد' : 'لِاثْنَيْن';
+    const deT = (b === 'f') ? 'Mädchen' : (b === 'm') ? 'Junge' : 'zwei';
+    return {src:pa + ' ' + w[a], arT:arT, deT:deT, ans:pb + ' ' + w[b]};
+  });
+}
+function drawSheet(){
+  const ar = (LANG === 'ar');
+  let h = '<div class="ws-head">'
+    + '<img src="https://res.cloudinary.com/difo1j3ol/image/upload/v1778521078/%D8%A7%D9%84%D9%84%D9%88%D8%BA%D9%88_anabeh.png" alt="">'
+    + '<div class="t"><b>' + (ar ? 'ضَمائِرُ المُخاطَب' : 'Anredepronomen') + '</b>'
+    + '<small>' + (ar ? 'مَعْهَدُ الأَمين — أَنتَ · أَنتِ · أَنتما' : 'Al-Amin Institut — anta · anti · antumā') + '</small></div>'
+    + '<div style="font-size:.8rem;color:var(--ink-soft)">'
+    + (ar ? 'الاسْم: ____________' : 'Name: ____________') + '</div></div>';
+
+  h += '<h4>' + (ar ? '1 — ضَعِ الضَّميرَ المُناسِبَ في الفَراغ'
+                    : '1 — Setze das passende Pronomen ein') + '</h4>';
+  h += '<div class="ws-note">' + (ar ? 'أَنتَ / أَنتِ / أَنتما — اُنْظُرْ إلى آخِرِ الكَلِمَة.'
+                                     : 'anta / anti / antumā — schau auf die Endung.') + '</div>';
+  h += '<div class="ws-items">';
+  WS1.forEach((it, i)=>{
+    h += '<div class="ws-it"><span class="num">' + (i + 1) + '</span>'
+       + '<span class="ln"></span>&nbsp;<span>' + it.word + '</span></div>';
+  });
+  h += '</div>';
+
+  h += '<h4>' + (ar ? '2 — حَوِّلِ الجُمْلَة' : '2 — Wandle den Satz um') + '</h4>';
+  h += '<div class="ws-items">';
+  WS2.forEach((it, i)=>{
+    h += '<div class="ws-it"><span class="num">' + (i + 1) + '</span>'
+       + '<span>' + it.src + '</span>'
+       + '<span style="font-family:Tajawal;font-size:.8rem;color:#8B7C66">('
+       + (ar ? it.arT : it.deT) + ')</span>'
+       + '<span class="ln" style="min-width:7em"></span></div>';
+  });
+  h += '</div>';
+
+  h += '<div class="ws-cut"><i></i><span>✂️ ' + (ar ? 'قُصَّ هُنا قَبْلَ إعْطاءِ الوَرَقَةِ لِلطِّفْل'
+                                                   : 'Hier abschneiden') + '</span><i></i></div>';
+  h += '<div class="ws-ans"><b>' + (ar ? 'الحُلول — لِلْأَهْل' : 'Lösungen — für die Eltern') + '</b>';
+  h += '<div style="display:flex;gap:18px;flex-wrap:wrap">';
+  h += '<div><u style="font-size:.8rem">1</u><ol style="columns:1">';
+  WS1.forEach(it => h += '<li>' + it.ans + ' ' + it.word + '</li>');
+  h += '</ol></div>';
+  h += '<div><u style="font-size:.8rem">2</u><ol style="columns:1">';
+  WS2.forEach(it => h += '<li>' + it.ans + '</li>');
+  h += '</ol></div></div></div>';
+
+  document.getElementById('wsbox').innerHTML = h;
+}
+
+/* ════════ ⑦ الإقْلاع ════════ */
+let saved = 'ar';
+try{ saved = localStorage.getItem('alamin-dm-lang') || 'ar'; }catch(e){}
+makeSheet();
+setLang(saved);
+drawStars();
+drawDone();
+</script>
+</body>
+</html>
